@@ -39,8 +39,29 @@ def dang_ky(ma_lop, ma_sv):
     return False
 
 
+
+
 def xem_lop():
-    pass
+    tong_hoc_phi = 0
+    tong_sinh_vien = 0
+
+    for l in lop:
+        so_sv = len(l["ds_sv"])
+        tong_sinh_vien += so_sv
+
+        print("Ma lop:", l["ma"])
+        print("Ten lop:", l["ten"])
+        print("Si so:", so_sv, "/", l["si_so"])
+        print("----------------------")
+
+        tong_hoc_phi += so_sv * HOC_PHI
+
+    print("Tong sinh vien:", tong_sinh_vien)
+    print("Tong hoc phi thu duoc:", tong_hoc_phi)
+
+    return tong_hoc_phi
+
+
 
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
