@@ -75,7 +75,8 @@ def chuyen_lop(ma_sv, lop_cu, lop_moi):
 
     if not ma_sv or not lop_cu or not lop_moi:
         return False
-
+    if lop_cu == lop_moi:
+        return False
     lop_cu_obj = None
     lop_moi_obj = None
 
