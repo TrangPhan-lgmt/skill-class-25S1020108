@@ -7,8 +7,36 @@ lop = [
 ]
 
 
+
 def dang_ky(ma_lop, ma_sv):
-    pass
+    # Kiem tra ma lop va ma sinh vien rong
+    if not ma_lop or not ma_sv:
+        return False
+
+    # Loai bo khoang trang dau va cuoi
+    ma_lop = ma_lop.strip()
+    ma_sv = ma_sv.strip()
+
+    # Kiem tra lai sau khi loai bo khoang trang
+    if not ma_lop or not ma_sv:
+        return False
+
+    # Tim lop can dang ky
+    for l in lop:
+        if l["ma"] == ma_lop:
+            # Kiem tra sinh vien da dang ky chua
+            if ma_sv in l["ds_sv"]:
+                return False
+
+            # Kiem tra lop da day chua
+            if len(l["ds_sv"]) >= l["si_so"]:
+                return False
+
+            # Them sinh vien vao danh sach
+            l["ds_sv"].append(ma_sv)
+            return True
+
+    return False
 
 
 def xem_lop():
